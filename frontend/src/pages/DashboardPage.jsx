@@ -28,7 +28,9 @@ const DashboardPage = () => {
         setLoading(true);
         setError('');
         try {
-            let url = `http://localhost:5000/api/alert?`;
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            let url = `${API_BASE}/api/alert?`;
+            
             if (city) url += `city=${encodeURIComponent(city)}`;
             else url += `lat=${lat}&lon=${lon}`;
             

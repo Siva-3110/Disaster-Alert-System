@@ -13,9 +13,10 @@ const HistoryPage = () => {
     const fetchHistory = async () => {
       setLoading(true);
       try {
+        const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
         const url = activeQuery 
-           ? `http://localhost:5000/api/history?city=${encodeURIComponent(activeQuery)}`
-           : `http://localhost:5000/api/history`;
+           ? `${API_BASE}/api/history?city=${encodeURIComponent(activeQuery)}`
+           : `${API_BASE}/api/history`;
            
         const res = await axios.get(url);
         setHistory(res.data);
